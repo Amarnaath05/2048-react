@@ -1,0 +1,61 @@
+:root{
+  --tile-size: 80px;
+  --gap: 12px;
+  --bg: #faf8ef;
+  --board-bg: #bbada0;
+}
+
+*{box-sizing:border-box;font-family:Inter,system-ui,Arial,sans-serif}
+body{background:var(--bg);margin:20px;display:flex;justify-content:center}
+.app{width:fit-content;text-align:center}
+.title{font-size:28px;margin-bottom:8px}
+.game{background:transparent;padding:12px;border-radius:8px}
+
+.topbar{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.score{background:#eee;padding:8px 12px;border-radius:6px}
+.controls button, .controls select {margin-left:6px;padding:6px 10px;border-radius:6px;border:1px solid #ddd;cursor:pointer}
+
+.board{
+  display:grid;
+  grid-template-columns: repeat(var(--n), var(--tile-size));
+  gap: var(--gap);
+  background: var(--board-bg);
+  padding: var(--gap);
+  border-radius: 8px;
+  width: calc(var(--tile-size) * var(--n) + (var(--n) - 1) * var(--gap) + 2 * var(--gap));
+  margin: 0 auto;
+}
+
+.tile{
+  width: var(--tile-size);
+  height: var(--tile-size);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+  font-size:20px;
+}
+.tile.empty{background: rgba(238,228,218,0.35); }
+.tile-inner{padding:6px;border-radius:6px}
+
+.tile.val-2{background:#eee4da;color:#776e65}
+.tile.val-4{background:#ede0c8;color:#776e65}
+.tile.val-8{background:#f2b179;color:white}
+.tile.val-16{background:#f59563;color:white}
+.tile.val-32{background:#f67c5f;color:white}
+.tile.val-64{background:#f65e3b;color:white}
+.tile.val-128{background:#edcf72;color:white}
+.tile.val-256{background:#edcc61;color:white}
+.tile.val-512{background:#edc850;color:white}
+.tile.val-1024{background:#edc53f;color:white}
+.tile.val-2048{background:#edc22e;color:white;box-shadow:0 0 8px rgba(0,0,0,0.2)}
+
+.overlay{
+  position:relative;
+  margin-top:10px;
+  padding:12px;
+  background:rgba(0,0,0,0.6);
+  color:white;
+  border-radius:8px;
+}
+
+.hint{margin-top:8px;color:#666;font-size:13px}
+.footer{margin-top:10px;color:#666;font-size:12px}
